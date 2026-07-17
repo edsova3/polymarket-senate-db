@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<h1>Net Direction by Race</h1>
+<p>This mirrors the NetDirection queries from Milestone 2 — grouped by race, pulled live from the database.</p>
+
+<canvas id="netDirectionChart" height="100"></canvas>
+
+<table style="margin-top: 24px;">
+    <tr><th>Race</th><th>Democrat-leaning trades</th><th>Republican-leaning trades</th><th>% Democrat</th></tr>
+    {% for row in results %}
+    <tr>
+        <td>{{ row.state }} ({{ row.race_id }})</td>
+        <td>{{ row.d_count }}</td>
+        <td>{{ row.r_count }}</td>
+        <td>{{ row.pct_d }}%</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+const labels = {{ labels|tojson }};
+const dCounts = {{ d_counts|tojson }};
+const rCounts = {{ r_counts|tojson }};
+
+new Chart(document.getElementById('netDirectionChart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [
+            { label: 'Democrat-leaning', data: dCounts, backgroundColor: '#3b6fd6' },
+            { label: 'Republican-leaning', data: rCounts, backgroundColor: '#d63b3b' }
+        ]
+    },
+    options: {
+        responsive: true,
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+{% endblock %}

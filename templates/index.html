@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Races{% endblock %}
+{% block content %}
+<h1>Senate Races</h1>
+<table>
+    <tr>
+        <th>Race ID</th><th>State</th><th>Position</th>
+        <th>Democratic Candidate</th><th>Republican Candidate</th>
+        <th>Runoff</th><th>Special Election</th>
+    </tr>
+    {% for r in races %}
+    <tr>
+        <td>{{ r.RaceID }}</td>
+        <td>{{ r.State }}</td>
+        <td>{{ r.Position }}</td>
+        <td>{{ r.DemocraticCandidateName }}</td>
+        <td>{{ r.RepublicanCandidateName }}</td>
+        <td>{{ r.Runoff }}</td>
+        <td>{{ r.SPECIAL }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

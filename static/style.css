@@ -1,0 +1,87 @@
+body {
+    font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+    margin: 0;
+    background: #f7f7f8;
+    color: #222;
+}
+nav {
+    background: #7a0019;
+    padding: 14px 24px;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 24px;
+    font-weight: 600;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+main {
+    padding: 24px 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    text-align: left;
+    font-size: 14px;
+}
+th {
+    background: #eee;
+}
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    max-width: 500px;
+}
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+    font-size: 14px;
+}
+input, select {
+    width: 100%;
+    padding: 6px;
+    margin-top: 4px;
+    box-sizing: border-box;
+}
+button {
+    margin-top: 16px;
+    background: #7a0019;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.flash {
+    background: #d4edda;
+    padding: 10px 16px;
+    border-radius: 4px;
+    list-style: none;
+}
+.filters {
+    background: white;
+    padding: 12px 20px;
+    margin-bottom: 16px;
+    border-radius: 6px;
+}
+.filters select, .filters input {
+    width: auto;
+    display: inline-block;
+    margin-right: 12px;
+}
+.delete-link {
+    color: #b00020;
+}

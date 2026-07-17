@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Add Trade{% endblock %}
+{% block content %}
+<h1>Add a Trade</h1>
+<form method="post">
+    <label>Race</label>
+    <select name="race_id" required>
+        {% for r in all_races %}
+        <option value="{{ r.RaceID }}">{{ r.State }} ({{ r.RaceID }})</option>
+        {% endfor %}
+    </select>
+
+    <label>Trade Time</label>
+    <input type="datetime-local" name="stock_trade_time" required>
+
+    <label>Account ID</label>
+    <input type="text" name="account_id" maxlength="45" required>
+
+    <label>Buy or Sell</label>
+    <select name="buy_or_sell" required>
+        <option value="B">Buy</option>
+        <option value="S">Sell</option>
+    </select>
+
+    <label>Party Being Traded</label>
+    <select name="party_being_traded" required>
+        <option value="D">Democrat</option>
+        <option value="R">Republican</option>
+    </select>
+
+    <label>Net Direction</label>
+    <select name="net_direction" required>
+        <option value="D">D</option>
+        <option value="R">R</option>
+    </select>
+
+    <label>Amount ($)</label>
+    <input type="number" step="0.001" name="amount" required>
+
+    <label>Shares</label>
+    <input type="number" name="shares" required>
+
+    <label>Price (per share)</label>
+    <input type="number" step="0.00001" name="price" required>
+
+    <button type="submit">Add Trade</button>
+</form>
+{% endblock %}

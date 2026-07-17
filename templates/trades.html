@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Trades{% endblock %}
+{% block content %}
+<h1>Trades</h1>
+
+<form class="filters" method="get">
+    <label style="display:inline;">Race:</label>
+    <select name="race_id">
+        <option value="">All</option>
+        {% for r in all_races %}
+        <option value="{{ r.RaceID }}" {% if selected_race_id == r.RaceID|string %}selected{% endif %}>
+            {{ r.State }} ({{ r.RaceID }})
+        </option>
+        {% endfor %}
+    </select>
+
+    <label style="display:inline;">Buy/Sell:</label>
+    <select name="buy_or_sell">
+        <option value="">All</option>
+        <option value="B" {% if selected_bs == 'B' %}selected{% endif %}>Buy</option>
+        <option value="S" {% if selected_bs == 'S' %}selected{% endif %}>Sell</option>
+    </select>
+
+    <button type="submit">Filter</button>
+</form>
+
+<table>
+    <tr>
+        <th>Trade ID</th><th>Race</th><th>Time</th><th>Account</th>
+        <th>Buy/Sell</th><th>Party</th><th>Net Dir</th>
+        <th>Amount</th><th>Shares</th><th>Price</th><th></th>
+    </tr>
+    {% for t in trades %}
+    <tr>
+        <td>{{ t.TradeID }}</td>
+        <td>{{ t.RaceID }}</td>
+        <td>{{ t.StockTradeTime }}</td>
+        <td>{{ t.AccountID[:10] }}...</td>
+        <td>{{ t.BuyOrSell }}</td>
+        <td>{{ t.PartyBeingTraded }}</td>
+        <td>{{ t.NetDirection }}</td>
+        <td>{{ t.Amount }}</td>
+        <td>{{ t.Shares }}</td>
+        <td>{{ t.Price }}</td>
+        <td>
+            <a href="{{ url_for('edit_trade', trade_id=t.TradeID) }}">edit</a>
+            |
+            <a class="delete-link" href="{{ url_for('delete_trade', trade_id=t.TradeID) }}"
+               onclick="return confirm('Delete this trade?');">delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<p>Showing {{ trades|length }} of up to 200 matching trades.</p>
+{% endblock %}

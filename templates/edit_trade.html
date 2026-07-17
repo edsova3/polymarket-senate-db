@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Edit Trade{% endblock %}
+{% block content %}
+<h1>Edit Trade #{{ trade.TradeID }}</h1>
+<form method="post">
+    <label>Race</label>
+    <select name="race_id" required>
+        {% for r in all_races %}
+        <option value="{{ r.RaceID }}" {% if r.RaceID == trade.RaceID %}selected{% endif %}>
+            {{ r.State }} ({{ r.RaceID }})
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Trade Time</label>
+    <input type="datetime-local" name="stock_trade_time"
+           value="{{ trade.StockTradeTime.strftime('%Y-%m-%dT%H:%M') if trade.StockTradeTime else '' }}" required>
+
+    <label>Account ID</label>
+    <input type="text" name="account_id" maxlength="45" value="{{ trade.AccountID }}" required>
+
+    <label>Buy or Sell</label>
+    <select name="buy_or_sell" required>
+        <option value="B" {% if trade.BuyOrSell == 'B' %}selected{% endif %}>Buy</option>
+        <option value="S" {% if trade.BuyOrSell == 'S' %}selected{% endif %}>Sell</option>
+    </select>
+
+    <label>Party Being Traded</label>
+    <select name="party_being_traded" required>
+        <option value="D" {% if trade.PartyBeingTraded == 'D' %}selected{% endif %}>Democrat</option>
+        <option value="R" {% if trade.PartyBeingTraded == 'R' %}selected{% endif %}>Republican</option>
+    </select>
+
+    <label>Net Direction</label>
+    <select name="net_direction" required>
+        <option value="D" {% if trade.NetDirection == 'D' %}selected{% endif %}>D</option>
+        <option value="R" {% if trade.NetDirection == 'R' %}selected{% endif %}>R</option>
+    </select>
+
+    <label>Amount ($)</label>
+    <input type="number" step="0.001" name="amount" value="{{ trade.Amount }}" required>
+
+    <label>Shares</label>
+    <input type="number" name="shares" value="{{ trade.Shares }}" required>
+
+    <label>Price (per share)</label>
+    <input type="number" step="0.00001" name="price" value="{{ trade.Price }}" required>
+
+    <button type="submit">Save Changes</button>
+</form>
+{% endblock %}
