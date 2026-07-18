@@ -2,7 +2,6 @@
 {% block title %}Trades{% endblock %}
 {% block content %}
 <h1>Trades</h1>
-
 <form class="filters" method="get">
     <label style="display:inline;">Race:</label>
     <select name="race_id">
@@ -13,17 +12,14 @@
         </option>
         {% endfor %}
     </select>
-
     <label style="display:inline;">Buy/Sell:</label>
     <select name="buy_or_sell">
         <option value="">All</option>
         <option value="B" {% if selected_bs == 'B' %}selected{% endif %}>Buy</option>
         <option value="S" {% if selected_bs == 'S' %}selected{% endif %}>Sell</option>
     </select>
-
     <button type="submit">Filter</button>
 </form>
-
 <table>
     <tr>
         <th>Trade ID</th><th>Race</th><th>Time</th><th>Account</th>
@@ -51,5 +47,31 @@
     </tr>
     {% endfor %}
 </table>
-<p>Showing {{ trades|length }} of up to 200 matching trades.</p>
+
+<p>
+    Showing page {{ pagination.page }} of {{ pagination.pages }}
+    ({{ pagination.total }} total matching trades).
+</p>
+
+<div class="pagination" style="margin-top: 10px;">
+    {% if pagination.has_prev %}
+        <a href="{{ url_for('trades', page=pagination.prev_num, race_id=selected_race_id, buy_or_sell=selected_bs) }}">&laquo; Previous</a>
+    {% endif %}
+
+    {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+        {% if page_num %}
+            {% if page_num == pagination.page %}
+                <strong>{{ page_num }}</strong>
+            {% else %}
+                <a href="{{ url_for('trades', page=page_num, race_id=selected_race_id, buy_or_sell=selected_bs) }}">{{ page_num }}</a>
+            {% endif %}
+        {% else %}
+            ...
+        {% endif %}
+    {% endfor %}
+
+    {% if pagination.has_next %}
+        <a href="{{ url_for('trades', page=pagination.next_num, race_id=selected_race_id, buy_or_sell=selected_bs) }}">Next &raquo;</a>
+    {% endif %}
+</div>
 {% endblock %}

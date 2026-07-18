@@ -3,9 +3,7 @@
 {% block content %}
 <h1>Net Direction by Race</h1>
 <p>This mirrors the NetDirection queries from Milestone 2 — grouped by race, pulled live from the database.</p>
-
 <canvas id="netDirectionChart" height="100"></canvas>
-
 <table style="margin-top: 24px;">
     <tr><th>Race</th><th>Democrat-leaning trades</th><th>Republican-leaning trades</th><th>% Democrat</th></tr>
     {% for row in results %}
@@ -18,11 +16,27 @@
     {% endfor %}
 </table>
 
+<h1 style="margin-top: 48px;">Buy vs Sell Volume by Race</h1>
+<p>Total dollar amount traded on the Buy side vs the Sell side, per race.</p>
+<canvas id="volumeChart" height="100"></canvas>
+<table style="margin-top: 24px;">
+    <tr><th>Race</th><th>Buy Volume ($)</th><th>Sell Volume ($)</th></tr>
+    {% for row in results %}
+    <tr>
+        <td>{{ row.state }} ({{ row.race_id }})</td>
+        <td>{{ buy_totals[loop.index0] }}</td>
+        <td>{{ sell_totals[loop.index0] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script>
 const labels = {{ labels|tojson }};
 const dCounts = {{ d_counts|tojson }};
 const rCounts = {{ r_counts|tojson }};
+const buyTotals = {{ buy_totals|tojson }};
+const sellTotals = {{ sell_totals|tojson }};
 
 new Chart(document.getElementById('netDirectionChart'), {
     type: 'bar',
@@ -31,6 +45,21 @@ new Chart(document.getElementById('netDirectionChart'), {
         datasets: [
             { label: 'Democrat-leaning', data: dCounts, backgroundColor: '#3b6fd6' },
             { label: 'Republican-leaning', data: rCounts, backgroundColor: '#d63b3b' }
+        ]
+    },
+    options: {
+        responsive: true,
+        scales: { y: { beginAtZero: true } }
+    }
+});
+
+new Chart(document.getElementById('volumeChart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [
+            { label: 'Buy Volume ($)', data: buyTotals, backgroundColor: '#2e9e5b' },
+            { label: 'Sell Volume ($)', data: sellTotals, backgroundColor: '#e0a72c' }
         ]
     },
     options: {

@@ -2,46 +2,59 @@
 {% block title %}Add Trade{% endblock %}
 {% block content %}
 <h1>Add a Trade</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul style="color: #b00020; list-style: none; padding-left: 0;">
+      {% for category, message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
 <form method="post">
     <label>Race</label>
     <select name="race_id" required>
         {% for r in all_races %}
-        <option value="{{ r.RaceID }}">{{ r.State }} ({{ r.RaceID }})</option>
+        <option value="{{ r.RaceID }}"
+            {% if form_data and form_data.race_id == r.RaceID|string %}selected{% endif %}>
+            {{ r.State }} ({{ r.RaceID }})
+        </option>
         {% endfor %}
     </select>
 
     <label>Trade Time</label>
-    <input type="datetime-local" name="stock_trade_time" required>
+    <input type="datetime-local" name="stock_trade_time" required
+        value="{{ form_data.stock_trade_time if form_data else '' }}">
 
     <label>Account ID</label>
-    <input type="text" name="account_id" maxlength="45" required>
+    <input type="text" name="account_id" maxlength="45" required
+        value="{{ form_data.account_id if form_data else '' }}">
 
     <label>Buy or Sell</label>
     <select name="buy_or_sell" required>
-        <option value="B">Buy</option>
-        <option value="S">Sell</option>
+        <option value="B" {% if form_data and form_data.buy_or_sell == 'B' %}selected{% endif %}>Buy</option>
+        <option value="S" {% if form_data and form_data.buy_or_sell == 'S' %}selected{% endif %}>Sell</option>
     </select>
 
     <label>Party Being Traded</label>
     <select name="party_being_traded" required>
-        <option value="D">Democrat</option>
-        <option value="R">Republican</option>
-    </select>
-
-    <label>Net Direction</label>
-    <select name="net_direction" required>
-        <option value="D">D</option>
-        <option value="R">R</option>
+        <option value="D" {% if form_data and form_data.party_being_traded == 'D' %}selected{% endif %}>Democrat</option>
+        <option value="R" {% if form_data and form_data.party_being_traded == 'R' %}selected{% endif %}>Republican</option>
     </select>
 
     <label>Amount ($)</label>
-    <input type="number" step="0.001" name="amount" required>
+    <input type="number" step="0.001" name="amount" required
+        value="{{ form_data.amount if form_data else '' }}">
 
     <label>Shares</label>
-    <input type="number" name="shares" required>
+    <input type="number" name="shares" required
+        value="{{ form_data.shares if form_data else '' }}">
 
     <label>Price (per share)</label>
-    <input type="number" step="0.00001" name="price" required>
+    <input type="number" step="0.00001" name="price" required
+        value="{{ form_data.price if form_data else '' }}">
 
     <button type="submit">Add Trade</button>
 </form>
